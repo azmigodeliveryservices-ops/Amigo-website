@@ -157,6 +157,7 @@ const passwordStored = toHex(salt) + ":" +
         }, { status: 201 });
 
       } catch (error) {
+        console.error("Registration error:', error);
         return Response.json(
           { error: "Unable to create account" },
           { status: 500 }
