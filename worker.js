@@ -34,7 +34,7 @@ export default {
             !data[field].trim()
           ) {
             return Response.json(
-              { error: Missing or invalid ${field}` },
+             { error: "Missing or invalid " + field },
               { status: 400 }
             );
           }
