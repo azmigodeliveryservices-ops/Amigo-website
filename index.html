@@ -8,6 +8,29 @@
 <section class="section" id="join"><div class="heading"><span class="eyebrow">GROW WITH AZMIGO</span><h2>Become an AZMIGO partner.</h2><p>Apply as a rider, driver, restaurant, pharmacy, grocery store, or local merchant.</p></div><div class="join-grid"><form class="form-card" id="riderForm"><h3>Rider / Driver application</h3><label>Full name<input name="name" required></label><label>Mobile number<input name="phone" required type="tel"></label><label>Vehicle type<select name="vehicle"><option>Motorcycle</option><option>Car</option><option>Tricycle</option></select></label><label>City / barangay<input name="area" required></label><button class="solid full">Send application</button><p class="hint" id="riderMsg"></p></form><form class="form-card" id="merchantForm"><h3>Merchant registration</h3><label>Business name<input name="business" required></label><label>Contact person<input name="name" required></label><label>Mobile number<input name="phone" required type="tel"></label><label>Business type<select name="type"><option>Restaurant / Food</option><option>Pharmacy</option><option>Grocery / Convenience</option><option>Other local store</option></select></label><label>Business address<input name="address" required></label><button class="solid full">Register business interest</button><p class="hint" id="merchantMsg"></p></form></div></section>
 <section class="section dark"><div><span class="eyebrow">ROOTED IN THE COMMUNITY</span><h2>Starting in Cabadbaran.</h2><p>AZMIGO is being planned for Cabadbaran City, Agusan del Norte, with nearby communities as future coverage areas. Actual service availability will be announced before launch.</p></div><div class="coverage">AZ<br><small>CABADBARAN CITY</small></div></section></main>
 <footer><img src="assets/azmigo-logo.png" alt="AZMIGO"><p>Your City, Connected 24/7.</p><small>© <span id="year"></span> AZMIGO. All rights reserved. • Cabadbaran City, Agusan del Norte</small></footer>
-<div class="modal hidden" id="accountModal"><div class="modal-box"><button class="close" data-close>×</button><span class="eyebrow">CUSTOMER ACCOUNT DEMO</span><h2>Create your account</h2><p class="muted">Demo only. Account details are stored in this browser, not a secure online database.</p><form id="customerForm"><label>Full name<input name="name" required></label><label>Mobile number<input name="phone" type="tel" required></label><label>Email (optional)<input name="email" type="email"></label><button class="solid full">Create demo account</button></form><p class="hint" id="customerMsg"></p></div></div>
+<div class="modal hidden" id="accountModal"><div class="modal-box"><button class="close" data-close>×</button><span class="eyebrow">CUSTOMER ACCOUNT DEMO</span><h2>Create your account</h2><p class="muted">Demo only. Account details are stored in this browser, not a secure online database.</p><form <form id="customerForm">
+  <label>
+    Full name
+    <input name="name" required>
+  </label>
+
+  <label>
+    Mobile number
+    <input name="phone" type="tel" required>
+  </label>
+
+  <label>
+    Email
+    <input name="email" type="email" required>
+  </label>
+
+  <label>
+    Password (minimum 8 characters)
+    <input name="password" type="password" minlength="8" required>
+  </label>
+
+  <button class="solid full">Create Account</button>
+</form>
+
 <div class="modal hidden" id="adminModal"><div class="modal-box admin-box"><button class="close" data-close>×</button><span class="eyebrow">AZMIGO OPERATIONS</span><h2>Admin dashboard preview</h2><div class="notice warning">Prototype dashboard only — no secure admin login or cloud database is connected. Records are local to this browser.</div><div class="stats" id="stats"></div><div class="tabs"><button class="tab active" data-tab="bookings">Bookings</button><button class="tab" data-tab="riders">Rider applications</button><button class="tab" data-tab="merchants">Merchants</button></div><div id="adminContent"></div><button class="outline" id="exportBtn">Export records as JSON</button></div></div>
 <script src="app.js"></script></body></html>
