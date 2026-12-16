@@ -2,7 +2,40 @@ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const read=k=>JSON.parse(localStorage.getItem('azmigo_'+k)||'[]');const write=(k,v)=>localStorage.setItem('azmigo_'+k,JSON.stringify(v));const add=(k,v)=>{const a=read(k);a.unshift({...v,id:'AZ-'+Date.now().toString().slice(-8),created:new Date().toLocaleString()});write(k,a)};
 $('#year').textContent=new Date().getFullYear();$('#hamb').onclick=()=>$('#nav').classList.toggle('open');$$('#nav a').forEach(a=>a.onclick=()=>$('#nav').classList.remove('open'));
 function show(id){$('#'+id).classList.remove('hidden')}function hideAll(){$$('.modal').forEach(m=>m.classList.add('hidden'))}$$('[data-close]').forEach(b=>b.onclick=hideAll);$$('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)hideAll()}));$('#accountBtn').onclick=()=>show('accountModal');$('#adminBtn').onclick=()=>{renderAdmin('bookings');show('adminModal')};
-$('#bookingForm').onsubmit=e=>{e.preventDefault();const data=Object.fromEntries(new FormData(e.target));add('bookings',{...data,status:'Pending'});$('#bookingMsg').textContent='Request saved in this browser demo. It has NOT been sent to a live dispatcher.';e.target.reset()};
+$('#bookingForm').onsubmit = async e => {
+  e.preventDefault();
+
+  const form = e.target;
+  const data = Object.fromEntries(new FormData(form));
+  const msg = $('#bookingMsg');
+
+  msg.textContent = 'Sending your booking...';
+
+  try {
+    const response = await fetch('/api/bookings', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(data)
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+      throw new Error(result.error || 'Booking failed');
+    }
+
+    msg.textContent =
+      'Booking successful! Reference: ' + result.bookingId;
+
+    form.reset();
+
+  } catch (error) {
+    msg.textContent =
+      'Unable to submit booking. Please try again.';
+  }
+};
 $('#riderForm').onsubmit=e=>{e.preventDefault();add('riders',Object.fromEntries(new FormData(e.target)));$('#riderMsg').textContent='Application saved in this browser demo. No live application was sent.';e.target.reset()};
 $('#merchantForm').onsubmit=e=>{e.preventDefault();add('merchants',Object.fromEntries(new FormData(e.target)));$('#merchantMsg').textContent='Business interest saved in this browser demo. No live registration was sent.';e.target.reset()};
 $('#customerForm').onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));const a=read('customers');a.push({...d,created:new Date().toLocaleString()});write('customers',a);$('#customerMsg').textContent='Demo customer profile created on this device only.';e.target.reset()};
