@@ -91,7 +91,7 @@ if (url.pathname === "/api/register") {
         const email = String(data.email || "").trim().toLowerCase();
         const password = String(data.password || "");
 
-        if (!name || !phone || !email || password.length < 😎 {
+        if (!name || !phone || !email || password.length <  {
           return Response.json(
             { error: "Complete all fields. Password must be at least 8 characters." },
             { status: 400 }
