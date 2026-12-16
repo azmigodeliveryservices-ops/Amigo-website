@@ -75,7 +75,94 @@ export default {
         }, { status: 500 });
       }
     }
+if (url.pathname === "/api/register") {
+      if (request.method !== "POST") {
+        return Response.json(
+          { error: "Method not allowed" },
+          { status: 405 }
+        );
+      }
 
+      try {
+        const data = await request.json();
+
+        const name = String(data.name || "").trim();
+        const phone = String(data.phone || "").trim();
+        const email = String(data.email || "").trim().toLowerCase();
+        const password = String(data.password || "");
+
+        if (!name || !phone || !email || password.length < 😎 {
+          return Response.json(
+            { error: "Complete all fields. Password must be at least 8 characters." },
+            { status: 400 }
+          );
+        }
+
+        const existing = await env.DB.prepare(
+          "SELECT id FROM customers WHERE email = ?"
+        ).bind(email).first();
+
+        if (existing) {
+          return Response.json(
+            { error: "Email already registered" },
+            { status: 409 }
+          );
+        }
+
+        const salt = crypto.getRandomValues(new Uint8Array(16));
+
+const passwordKey = await crypto.subtle.importKey(
+  "raw",
+  new TextEncoder().encode(password),
+  "PBKDF2",
+  false,
+  ["deriveBits"]
+);
+
+const derivedBits = await crypto.subtle.deriveBits(
+  {
+    name: "PBKDF2",
+    salt,
+    iterations: 310000,
+    hash: "SHA-256"
+  },
+  passwordKey,
+  256
+);
+
+const toHex = bytes =>
+  Array.from(bytes)
+    .map(byte => byte.toString(16).padStart(2, "0"))
+    .join("");
+
+const passwordStored = toHex(salt) + ":" +
+  toHex(new Uint8Array(derivedBits));
+
+        const customerId = crypto.randomUUID();
+
+        await env.DB.prepare(`
+          INSERT INTO customers (id, name, phone, email, password_hash)
+          VALUES (?, ?, ?, ?, ?)
+        `).bind(
+          customerId,
+          name,
+          phone,
+          email,
+          passwordStored
+        ).run();
+
+        return Response.json({
+          success: true,
+          message: "Account created successfully"
+        }, { status: 201 });
+
+      } catch (error) {
+        return Response.json(
+          { error: "Unable to create account" },
+          { status: 500 }
+        );
+      }
+    }
     return env.ASSETS.fetch(request);
   }
 };
