@@ -1,0 +1,5 @@
+*.zip
+Readme.md
+wrangler.jsonc
+worker.js
+.assetsignore
